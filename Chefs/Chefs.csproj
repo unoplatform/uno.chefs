@@ -26,7 +26,6 @@
 		<ApplicationVersion>1</ApplicationVersion>
 		<UseMocks Condition="'$(UseMocks)'==''">true</UseMocks>
 		<PublishAot Condition=" '$(SkiaPublishAot)' == 'true' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">true</PublishAot>
-		<PublishAot Condition=" '$(SkiaPublishAot)' == 'true' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">true</PublishAot>
 		<PublishAot Condition=" '$(PublishAot)' == '' And '$(SkiaPublishAot)' != '' ">$(SkiaPublishAot)</PublishAot>
 		<!--
 			If you encounter this error message:
@@ -59,7 +58,6 @@
 			Skia;
 			ThemeService;
 			Authentication;
-			SkiaRenderer;
 		</UnoFeatures>
 
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -86,7 +84,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<UnoSplashScreenColor>#313033</UnoSplashScreenColor>
+		<UnoSplashScreenBackgroundColor>#313033</UnoSplashScreenBackgroundColor>
 		<UnoIconForegroundScale>0.5</UnoIconForegroundScale>
 		<UnoSplashScreenBaseSize>350,300</UnoSplashScreenBaseSize>
 		<UnoIconForegroundFile Condition="'$(IsCanaryBranch)'=='true'">Assets/Icons/icon_foreground_canary.svg</UnoIconForegroundFile>
