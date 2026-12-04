@@ -22,8 +22,8 @@ public class Given_WelcomePage : TestBase
 		Helpers.Wait(seconds: 3);
 
 		PlatformHelpers.On(
-			iOS: () => App.WaitForElement(q => q.Class("UnoSKMetalView")),
-			Android: () => App.WaitForElement(q => q.Class("UnoSKCanvasView")),
+			iOS: () => WaitForAnyClass("UnoMetalView", "UnoWebGpuMetalView"),
+			Android: () => WaitForAnyClass("UnoCanvasView", "UnoVulkanView", "UnoWebGpuView"),
 			Browser: () => App.WaitForElement(q => q.Id("uno-canvas"))
 		);
 
@@ -38,6 +38,13 @@ public class Given_WelcomePage : TestBase
 
 		TakeScreenshot("WelcomePage");
 	}
+
+	// Uno 7 picks the native host view from the available renderer (OpenGL, Vulkan, Metal or WebGPU),
+	// so wait for whichever one the app created.
+	private void WaitForAnyClass(params string[] classNames) =>
+		App.WaitFor(
+			() => classNames.Any(name => App.Query(q => q.Class(name)).Any()),
+			timeoutMessage: $"Timed out waiting for any of: {string.Join(", ", classNames)}");
 
 	private void AssertWelcomePage() => App.WaitFor(() => GetCurrentPage().EndsWithIgnoreCase("WelcomePage"), timeoutMessage: "Timed out waiting for WelcomePage");
 
