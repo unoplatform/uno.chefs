@@ -22,6 +22,9 @@ Below is a list of available recipes, organized by category. Click through to ex
 - [App Icons and Splash Screen](xref:Uno.Recipes.AppIcons)
 - [Customizing Status Bar Colors on Mobile](xref:Uno.Recipes.StatusBarExtension)
 - [Theme Switching](xref:Uno.Recipes.ThemeService)
+- [Custom Title Bar on Desktop](xref:Uno.Recipes.TitleBar)
+- [Highlighting Words with RichTextBlock](xref:Uno.Recipes.HighlightedText)
+- [Playing a Lottie Animation](xref:Uno.Recipes.Lottie)
 
 #### Responsive
 - [Adapting to Safe Area on Mobile](xref:Uno.Recipes.SafeArea)
@@ -53,6 +56,7 @@ Below is a list of available recipes, organized by category. Click through to ex
 - [Propagating Changes Across the App](xref:Uno.Recipes.IMessenger)
 - [Selecting Items from a List](xref:Uno.Recipes.Selection)
 - [Pagination](xref:Uno.Recipes.Pagination)
+- [Unit Testing MVUX Models](xref:Uno.Recipes.MvuxUnitTests)
 
 #### Navigation
 - [Navigation Overview](xref:Uno.Recipes.NavigationOverview)
