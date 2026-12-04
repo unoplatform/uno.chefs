@@ -26,6 +26,7 @@ Below is a list of available recipes, organized by category. Click through to ex
 #### Responsive
 - [Adapting to Safe Area on Mobile](xref:Uno.Recipes.SafeArea)
 - [Making the App Responsive to Screen Sizes](xref:Uno.Recipes.ResponsiveExtension)
+- [Wrapping Chips with FlexPanel](xref:Uno.Recipes.FlexPanel)
 
 #### Interactions
 - [Navigating Between Input Controls with the Keyboard](xref:Uno.Recipes.InputExtensions.Focus)

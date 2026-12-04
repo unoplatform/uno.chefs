@@ -49,36 +49,12 @@ public partial record FilterModel
 
 #### 2. `FiltersPage.xaml`
 
-For each recipe filter, we define an `ItemsRepeater` that displays the possible values that filter can take. Each filter will display its possible values following the `FilterChipTemplate` resource defined at the page level.
+For each recipe filter, we define a `ChipGroup` that displays the possible values that filter can take. Its `SelectedItem` is bound two-way to the matching property of the `Filter` state, so picking a chip updates the filter and **Reset** clears the chips. The page-level `FilterChipGroupStyle` makes the chips wrap with a `FlexPanel`; see [Wrapping Chips with FlexPanel](xref:Uno.Recipes.FlexPanel).
 
 ```xml
-<Page.Resources>
-    <DataTemplate x:Key="FilterChipTemplate">
-        <utu:Chip Background="{ThemeResource SurfaceBrush}"
-                    Content="{Binding}"
-                    HorizontalAlignment="Stretch"
-                    Foreground="{ThemeResource OnSurfaceVariantBrush}"
-                    BorderThickness="1"
-                    Style="{StaticResource MaterialChipStyle}" />
-    </DataTemplate>
-</Page.Resources>
-```
-
-```xml
-<muxc:ItemsRepeater ItemsSource="{Binding FilterGroups}"
-                    utu:ItemsRepeaterExtensions.SelectedItem="{Binding Filter.FilterGroup, Mode=TwoWay}"
-                    utu:ItemsRepeaterExtensions.SelectionMode="SingleOrNone"
-                    ItemTemplate="{StaticResource FilterChipTemplate}">
-    <muxc:ItemsRepeater.Layout>
-        <muxc:UniformGridLayout ItemsJustification="Start"
-                                MinColumnSpacing="8"
-                                MinRowSpacing="8"
-                                MinItemWidth="120"
-                                ItemsStretch="Fill"
-                                MaximumRowsOrColumns="4"
-                                Orientation="Horizontal" />
-    </muxc:ItemsRepeater.Layout>
-</muxc:ItemsRepeater>
+<utu:ChipGroup ItemsSource="{Binding FilterGroups}"
+               SelectedItem="{Binding Filter.FilterGroup, Mode=TwoWay}"
+               Style="{StaticResource FilterChipGroupStyle}" />
 ```
 
 When the user is done selecting filters for their search, they invoke the `ApplySearchFilter()` method as seen above. This uses `NavigateBackWithResultAsync()` from `Uno.Extensions.Navigation`. This will redirect the user to the previous page (the search page) while injecting the chosen filters into the search model. See [How to Navigate with Code Behind](xref:Uno.Recipes.NavigationCodeBehind) for more information.
@@ -86,7 +62,7 @@ When the user is done selecting filters for their search, they invoke the `Apply
 ## Source Code
 
 - [FilterModel.cs](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Presentation/FilterModel.cs)
-- [FiltersPage.xaml](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Views/FiltersPage.xaml#L17-L154)
+- [FiltersPage.xaml](https://github.com/unoplatform/uno.chefs/blob/1725e376dd492daf70071cc31c38496bc2f3d5d1/Chefs/Views/FiltersPage.xaml)
 
 ## Documentation
 
