@@ -195,6 +195,15 @@
 												   Width="72"
 												   Height="72">
 							<lottie:LottieVisualSource UriSource="ms-appx:///Assets/Animations/completed.json" />
+							<!-- Shown if the animation can't be loaded or rendered -->
+							<muxc:AnimatedVisualPlayer.FallbackContent>
+								<DataTemplate>
+									<Viewbox>
+										<SymbolIcon Foreground="{ThemeResource PrimaryBrush}"
+													Symbol="Accept" />
+									</Viewbox>
+								</DataTemplate>
+							</muxc:AnimatedVisualPlayer.FallbackContent>
 						</muxc:AnimatedVisualPlayer>
 						<TextBlock FontSize="22"
 								   FontWeight="SemiBold"

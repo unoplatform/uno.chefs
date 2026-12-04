@@ -17,7 +17,7 @@ public static class HighlightedText
 	public static void SetText(RichTextBlock element, string? value) => element.SetValue(TextProperty, value);
 
 	public static DependencyProperty TermsProperty { get; } = DependencyProperty.RegisterAttached(
-		"Terms", typeof(IEnumerable<string>), typeof(HighlightedText), new PropertyMetadata(null, OnChanged));
+		"Terms", typeof(IEnumerable<string>), typeof(HighlightedText), new PropertyMetadata(null, OnTermsChanged));
 
 	public static IEnumerable<string>? GetTerms(RichTextBlock element) => (IEnumerable<string>?)element.GetValue(TermsProperty);
 
@@ -29,6 +29,16 @@ public static class HighlightedText
 	public static Brush? GetHighlightForeground(RichTextBlock element) => (Brush?)element.GetValue(HighlightForegroundProperty);
 
 	public static void SetHighlightForeground(RichTextBlock element, Brush? value) => element.SetValue(HighlightForegroundProperty, value);
+
+	// The pattern built from Terms, kept so that a change of Text or HighlightForeground doesn't compile it again.
+	private static DependencyProperty PatternProperty { get; } = DependencyProperty.RegisterAttached(
+		"Pattern", typeof(Regex), typeof(HighlightedText), new PropertyMetadata(null));
+
+	private static void OnTermsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+	{
+		d.SetValue(PatternProperty, BuildPattern(e.NewValue as IEnumerable<string>));
+		OnChanged(d, e);
+	}
 
 	private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
 	{
@@ -49,7 +59,7 @@ public static class HighlightedText
 		}
 
 		var paragraph = new Paragraph();
-		var pattern = BuildPattern(GetTerms(richTextBlock));
+		var pattern = (Regex?)richTextBlock.GetValue(PatternProperty);
 		var position = 0;
 
 		if (pattern is not null)

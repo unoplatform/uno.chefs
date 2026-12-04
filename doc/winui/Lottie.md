@@ -40,8 +40,18 @@ xmlns:lottie="using:CommunityToolkit.WinUI.Lottie"
                            Width="72"
                            Height="72">
     <lottie:LottieVisualSource UriSource="ms-appx:///Assets/Animations/completed.json" />
+    <muxc:AnimatedVisualPlayer.FallbackContent>
+        <DataTemplate>
+            <Viewbox>
+                <SymbolIcon Foreground="{ThemeResource PrimaryBrush}"
+                            Symbol="Accept" />
+            </Viewbox>
+        </DataTemplate>
+    </muxc:AnimatedVisualPlayer.FallbackContent>
 </muxc:AnimatedVisualPlayer>
 ```
+
+`FallbackContent` is shown instead if the animation can't be loaded or no Lottie renderer is available, so the user never sees an empty space.
 
 ### 4. Play it once, each time the view appears
 

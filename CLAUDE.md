@@ -33,7 +33,7 @@ dotnet run --project Chefs -f net10.0-desktop
 
 Valid values: `net10.0-desktop`, `net10.0-browserwasm`, `net10.0-windows10.0.19041`, `net10.0-android`, `net10.0-ios`, and `net10.0` (unit tests only).
 
-For IDE work, copy `crosstargeting_override.props.sample` to `crosstargeting_override.props` (imported by `Directory.Build.props`) and uncomment only the platforms you need.
+For IDE work, copy `crosstargeting_override.props.sample` to `crosstargeting_override.props` (imported by `Directory.Build.props`) and uncomment only the platforms you need. Keep its uncommented `net10.0` line: `Chefs.Tests` is in `Chefs.sln`, and without that target the solution fails to restore with `NU1201`.
 
 ### Mock data vs. live API
 
@@ -83,7 +83,7 @@ CI runs `xstyler ... --passive` to verify XAML, and commit messages must follow 
 dotnet test Chefs.Tests/Chefs.Tests.csproj -p:TargetFrameworkOverride=net10.0
 ```
 
-The `net10.0` target sets `SkipIcuDataInitializerGenerator`: it ships no native ICU, and Uno's module initializer would otherwise fail to load it as soon as a Chefs type is touched.
+The `net10.0` target sets `SkipIcuDataInitializerGenerator`: it ships no native ICU, and Uno's module initializer would otherwise fail to load it as soon as a Chefs type is touched. It also compiles against Uno's *reference* assemblies (the `UNOB0025` warning), so a test that reaches a WinUI/WinRT/Uno API throws at runtime: keep tested code to plain .NET and MVUX. `InternalsVisibleTo Chefs.Tests` applies to this target only.
 
 ### UI tests
 

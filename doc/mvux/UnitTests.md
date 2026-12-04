@@ -84,6 +84,11 @@ public async Task When_ResetFilters_Then_FilterCleared()
 > [!NOTE]
 > Test the model (`SearchModel`), not the generated view-model (`SearchViewModel`): the view-model looks for a UI dispatcher when it is created, which the platform-neutral target doesn't have. The same applies to the view-model mocks that `Uno.HotTesting.Reactive` generates, which are meant for previews and UI tests in the running app.
 
+> [!WARNING]
+> The `net10.0` target compiles against the *reference* assemblies of Uno and its WinRT APIs, which is what the `UNOB0025` build warning reports. Keep the tested code to plain .NET and MVUX: a test that reaches a WinUI, WinRT or other Uno API throws at runtime.
+
+If you build Chefs through `crosstargeting_override.props`, keep its `net10.0` line, or `Chefs.Tests` can't restore as part of `Chefs.sln`.
+
 ## Source Code
 
 - [Chefs.Tests](https://github.com/unoplatform/uno.chefs/tree/99d4d0ad32f83805e0ca86cac33f42fecd993d9d/Chefs.Tests)

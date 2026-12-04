@@ -75,7 +75,7 @@
 		<PackageReference Include="CommunityToolkit.WinUI.Lottie" />
 	</ItemGroup>
 
-	<ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
 		<!-- Domain records are built from their DTOs through internal constructors -->
 		<InternalsVisibleTo Include="Chefs.Tests" />
 	</ItemGroup>
@@ -104,8 +104,9 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<!-- Theme-aware splash (Uno 7): the logo is the same, the background follows the system theme. -->
-		<UnoSplashScreenBackgroundColor>#F5F8FD</UnoSplashScreenBackgroundColor>
+		<!-- Theme-aware splash (Uno 7) is WebAssembly-only for now: other targets ignore the Dark properties, so they keep the dark background. -->
+		<UnoSplashScreenBackgroundColor Condition="'$(IsBrowserWasm)'=='true'">#F5F8FD</UnoSplashScreenBackgroundColor>
+		<UnoSplashScreenBackgroundColor Condition="'$(IsBrowserWasm)'!='true'">#313033</UnoSplashScreenBackgroundColor>
 		<UnoSplashScreenDarkBackgroundColor>#313033</UnoSplashScreenDarkBackgroundColor>
 		<!-- Progress bar of the WebAssembly loader -->
 		<UnoSplashScreenAccentColor>#ED3F64</UnoSplashScreenAccentColor>

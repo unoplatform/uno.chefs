@@ -33,9 +33,9 @@ public class Given_FilterModel
 
 		Assert.Multiple(() =>
 		{
-			Assert.That(model.FilterGroups, Is.EquivalentTo(Enum.GetValues<FilterGroup>()));
-			Assert.That(model.Times, Is.EquivalentTo(Enum.GetValues<Time>()));
-			Assert.That(model.Difficulties, Is.EquivalentTo(Enum.GetValues<Difficulty>()));
+			Assert.That(model.FilterGroups, Is.EquivalentTo(new[] { FilterGroup.Popular, FilterGroup.Trending, FilterGroup.Recent }));
+			Assert.That(model.Times, Is.EquivalentTo(new[] { Time.Under15min, Time.Under30min, Time.Under60min }));
+			Assert.That(model.Difficulties, Is.EquivalentTo(new[] { Difficulty.Beginner, Difficulty.Intermediate, Difficulty.Difficult }));
 			Assert.That(model.Serves, Is.EqualTo(new[] { 1, 2, 3, 4, 5 }));
 		});
 	}
