@@ -11,6 +11,8 @@
 			net10.0-windows10.0.19041;
 			net10.0-desktop;
 			net10.0-browserwasm;
+			<!-- Platform-neutral target for Chefs.Tests -->
+			net10.0;
 		</TargetFrameworks>
 		<OutputType>Exe</OutputType>
 		<UnoSingleProject>true</UnoSingleProject>
@@ -26,7 +28,6 @@
 		<ApplicationVersion>1</ApplicationVersion>
 		<UseMocks Condition="'$(UseMocks)'==''">true</UseMocks>
 		<PublishAot Condition=" '$(SkiaPublishAot)' == 'true' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">true</PublishAot>
-		<PublishAot Condition=" '$(SkiaPublishAot)' == 'true' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">true</PublishAot>
 		<PublishAot Condition=" '$(PublishAot)' == '' And '$(SkiaPublishAot)' != '' ">$(SkiaPublishAot)</PublishAot>
 		<!--
 			If you encounter this error message:
@@ -59,7 +60,6 @@
 			Skia;
 			ThemeService;
 			Authentication;
-			SkiaRenderer;
 		</UnoFeatures>
 
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -68,6 +68,24 @@
 	<ItemGroup>
 		<PackageReference Include="Mapsui.Uno.WinUI" />
 		<PackageReference Include="LiveChartsCore.SkiaSharpView.Uno.WinUI" />
+	</ItemGroup>
+
+	<!-- Lottie: built into Uno Platform targets; WinAppSDK gets LottieVisualSource from the Community Toolkit -->
+	<ItemGroup Condition="$(TargetFramework.Contains('windows10'))">
+		<PackageReference Include="CommunityToolkit.WinUI.Lottie" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<!-- Domain records are built from their DTOs through internal constructors -->
+		<InternalsVisibleTo Include="Chefs.Tests" />
+	</ItemGroup>
+
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<!-- The platform-neutral target only feeds Chefs.Tests: it ships no native ICU for text shaping to load at startup -->
+		<SkipIcuDataInitializerGenerator>true</SkipIcuDataInitializerGenerator>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<CompilerVisibleProperty Include="SkipIcuDataInitializerGenerator" />
 	</ItemGroup>
 
 	<PropertyGroup Condition="'$(UseMocks)'=='true'">
@@ -86,7 +104,13 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<UnoSplashScreenColor>#313033</UnoSplashScreenColor>
+		<!-- Theme-aware splash (Uno 7) is WebAssembly-only for now: other targets ignore the Dark properties, so they keep the dark background. -->
+		<UnoSplashScreenBackgroundColor Condition="'$(IsBrowserWasm)'=='true'">#F5F8FD</UnoSplashScreenBackgroundColor>
+		<UnoSplashScreenBackgroundColor Condition="'$(IsBrowserWasm)'!='true'">#313033</UnoSplashScreenBackgroundColor>
+		<UnoSplashScreenDarkBackgroundColor>#313033</UnoSplashScreenDarkBackgroundColor>
+		<!-- Progress bar of the WebAssembly loader -->
+		<UnoSplashScreenAccentColor>#ED3F64</UnoSplashScreenAccentColor>
+		<UnoSplashScreenDarkAccentColor>#FFA3B6</UnoSplashScreenDarkAccentColor>
 		<UnoIconForegroundScale>0.5</UnoIconForegroundScale>
 		<UnoSplashScreenBaseSize>350,300</UnoSplashScreenBaseSize>
 		<UnoIconForegroundFile Condition="'$(IsCanaryBranch)'=='true'">Assets/Icons/icon_foreground_canary.svg</UnoIconForegroundFile>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="NUnit" />
+		<PackageReference Include="NUnit3TestAdapter" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!--
+			Uses the app's platform-neutral net10.0 target. Run with -p:TargetFrameworkOverride=net10.0 to restore
+			and build only that target of the app, so no mobile workloads are needed.
+		-->
+		<ProjectReference Include="..\Chefs\Chefs.csproj" />
+	</ItemGroup>
+
+</Project>

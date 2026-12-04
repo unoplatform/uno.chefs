@@ -4,7 +4,6 @@
 	  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	  xmlns:local="using:Chefs.Views"
 	  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-	  xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
 	  xmlns:uen="using:Uno.Extensions.Navigation.UI"
 	  xmlns:uer="using:Uno.Extensions.Reactive.UI"
 	  xmlns:utu="using:Uno.Toolkit.UI"
@@ -15,14 +14,28 @@
 	  mc:Ignorable="d mobile">
 
 	<Page.Resources>
-		<DataTemplate x:Key="FilterChipTemplate">
-			<utu:Chip Background="{ThemeResource SurfaceBrush}"
-					  Content="{Binding}"
-					  HorizontalAlignment="Stretch"
-					  Foreground="{ThemeResource OnSurfaceVariantBrush}"
-					  BorderThickness="1"
-					  Style="{StaticResource MaterialChipStyle}" />
-		</DataTemplate>
+		<!-- Chips wrap onto new lines and grow to share each line's leftover width. -->
+		<ItemsPanelTemplate x:Key="FilterChipsPanel">
+			<utu:FlexPanel Wrap="Wrap"
+						   ColumnGap="8"
+						   RowGap="8" />
+		</ItemsPanelTemplate>
+		<Style x:Key="FilterChipStyle"
+			   BasedOn="{StaticResource MaterialChipStyle}"
+			   TargetType="utu:Chip">
+			<Setter Property="Background" Value="{ThemeResource SurfaceBrush}" />
+			<Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="HorizontalAlignment" Value="Stretch" />
+			<Setter Property="utu:FlexPanel.Grow" Value="1" />
+		</Style>
+		<Style x:Key="FilterChipGroupStyle"
+			   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+			   TargetType="utu:ChipGroup">
+			<Setter Property="ItemsPanel" Value="{StaticResource FilterChipsPanel}" />
+			<Setter Property="ItemContainerStyle" Value="{StaticResource FilterChipStyle}" />
+			<Setter Property="SelectionMode" Value="SingleOrNone" />
+		</Style>
 	</Page.Resources>
 	<utu:AutoLayout>
 		<utu:AutoLayout uen:Region.Attached="True"
@@ -39,87 +52,40 @@
 						<TextBlock Style="{StaticResource TitleSmall}"
 								   Text="Recipe Categories"
 								   TextWrapping="Wrap" />
-						<!-- It's important to put the ItemsSource above the SelectedItems, because, it will otherwise fail on WASM, see this issue: https://github.com/unoplatform/uno.toolkit.ui/issues/918 -->
-						<muxc:ItemsRepeater ItemsSource="{Binding FilterGroups}"
-											utu:ItemsRepeaterExtensions.SelectedItem="{Binding Filter.FilterGroup, Mode=TwoWay}"
-											utu:ItemsRepeaterExtensions.SelectionMode="SingleOrNone"
-											ItemTemplate="{StaticResource FilterChipTemplate}">
-							<muxc:ItemsRepeater.Layout>
-								<muxc:UniformGridLayout ItemsJustification="Start"
-														MinColumnSpacing="8"
-														MinRowSpacing="8"
-														MinItemWidth="120"
-														ItemsStretch="Fill"
-														MaximumRowsOrColumns="4"
-														Orientation="Horizontal" />
-							</muxc:ItemsRepeater.Layout>
-						</muxc:ItemsRepeater>
+						<utu:ChipGroup ItemsSource="{Binding FilterGroups}"
+									   SelectedItem="{Binding Filter.FilterGroup, Mode=TwoWay}"
+									   Style="{StaticResource FilterChipGroupStyle}" />
 					</utu:AutoLayout>
 					<utu:AutoLayout Spacing="16">
 						<TextBlock Style="{StaticResource TitleSmall}"
 								   Text="Cooking Time"
 								   TextWrapping="Wrap" />
-						<muxc:ItemsRepeater ItemsSource="{Binding Times}"
-											utu:ItemsRepeaterExtensions.SelectedItem="{Binding Filter.Time, Mode=TwoWay}"
-											utu:ItemsRepeaterExtensions.SelectionMode="SingleOrNone">
-							<muxc:ItemsRepeater.Layout>
-								<muxc:UniformGridLayout ItemsJustification="Start"
-														MinColumnSpacing="8"
-														MinRowSpacing="8"
-														MinItemWidth="90"
-														ItemsStretch="Fill"
-														MaximumRowsOrColumns="4"
-														Orientation="Horizontal" />
-							</muxc:ItemsRepeater.Layout>
-							<muxc:ItemsRepeater.ItemTemplate>
+						<utu:ChipGroup ItemsSource="{Binding Times}"
+									   SelectedItem="{Binding Filter.Time, Mode=TwoWay}"
+									   Style="{StaticResource FilterChipGroupStyle}">
+							<utu:ChipGroup.ItemTemplate>
 								<DataTemplate>
-									<utu:Chip Background="{ThemeResource SurfaceBrush}"
-											  Content="{Binding Converter={StaticResource CookingTimeFormatter}}"
-											  Foreground="{ThemeResource OnSurfaceVariantBrush}"
-											  HorizontalAlignment="Stretch"
-											  BorderThickness="1"
-											  Style="{StaticResource MaterialChipStyle}" />
+									<!-- A ContentPresenter keeps the chip's own text style; a TextBlock would pick up the implicit TextBlock style. -->
+									<ContentPresenter Content="{Binding Converter={StaticResource CookingTimeFormatter}}" />
 								</DataTemplate>
-							</muxc:ItemsRepeater.ItemTemplate>
-						</muxc:ItemsRepeater>
+							</utu:ChipGroup.ItemTemplate>
+						</utu:ChipGroup>
 					</utu:AutoLayout>
 					<utu:AutoLayout Spacing="16">
 						<TextBlock Style="{StaticResource TitleSmall}"
 								   Text="Skill Level"
 								   TextWrapping="Wrap" />
-						<muxc:ItemsRepeater ItemsSource="{Binding Difficulties}"
-											utu:ItemsRepeaterExtensions.SelectedItem="{Binding Filter.Difficulty, Mode=TwoWay}"
-											utu:ItemsRepeaterExtensions.SelectionMode="SingleOrNone"
-											ItemTemplate="{StaticResource FilterChipTemplate}">
-							<muxc:ItemsRepeater.Layout>
-								<muxc:UniformGridLayout ItemsJustification="Start"
-														MinColumnSpacing="8"
-														MinRowSpacing="8"
-														MinItemWidth="140"
-														ItemsStretch="Fill"
-														MaximumRowsOrColumns="4"
-														Orientation="Horizontal" />
-							</muxc:ItemsRepeater.Layout>
-						</muxc:ItemsRepeater>
+						<utu:ChipGroup ItemsSource="{Binding Difficulties}"
+									   SelectedItem="{Binding Filter.Difficulty, Mode=TwoWay}"
+									   Style="{StaticResource FilterChipGroupStyle}" />
 					</utu:AutoLayout>
 					<utu:AutoLayout Spacing="16">
 						<TextBlock Style="{StaticResource TitleSmall}"
 								   Text="Serves"
 								   TextWrapping="Wrap" />
-						<muxc:ItemsRepeater ItemsSource="{Binding Serves}"
-											utu:ItemsRepeaterExtensions.SelectedItem="{Binding Filter.Serves, Mode=TwoWay}"
-											utu:ItemsRepeaterExtensions.SelectionMode="SingleOrNone"
-											ItemTemplate="{StaticResource FilterChipTemplate}">
-							<muxc:ItemsRepeater.Layout>
-								<muxc:UniformGridLayout ItemsJustification="Start"
-														MinColumnSpacing="8"
-														MinRowSpacing="8"
-														MinItemWidth="50"
-														ItemsStretch="Fill"
-														MaximumRowsOrColumns="4"
-														Orientation="Horizontal" />
-							</muxc:ItemsRepeater.Layout>
-						</muxc:ItemsRepeater>
+						<utu:ChipGroup ItemsSource="{Binding Serves}"
+									   SelectedItem="{Binding Filter.Serves, Mode=TwoWay}"
+									   Style="{StaticResource FilterChipGroupStyle}" />
 					</utu:AutoLayout>
 				</utu:AutoLayout>
 			</ScrollViewer>
