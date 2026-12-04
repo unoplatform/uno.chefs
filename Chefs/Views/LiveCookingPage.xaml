@@ -9,6 +9,8 @@
 	  xmlns:uen="using:Uno.Extensions.Navigation.UI"
 	  xmlns:uer="using:Uno.Extensions.Reactive.UI"
 	  xmlns:converters="using:Chefs.Converters"
+	  xmlns:ctrl="using:Chefs.Views.Controls"
+	  xmlns:lottie="using:CommunityToolkit.WinUI.Lottie"
 	  xmlns:ut="using:Uno.Themes"
 	  xmlns:utu="using:Uno.Toolkit.UI"
 	  xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -46,13 +48,19 @@
 							   Text="Ingredients:"
 							   TextAlignment="Center"
 							   TextWrapping="Wrap" />
-					<muxc:ItemsRepeater ItemsSource="{Binding Ingredients}"
-										utu:AutoLayout.PrimaryAlignment="Stretch">
-						<muxc:ItemsRepeater.Layout>
-							<LinedFlowLayout ItemsJustification="Center"
-											 MinItemSpacing="16" />
-						</muxc:ItemsRepeater.Layout>
-						<muxc:ItemsRepeater.ItemTemplate>
+					<!-- A short list that wraps and centers each line: FlexPanel as the items panel -->
+					<ItemsControl ItemsSource="{Binding Ingredients}"
+								  utu:AutoLayout.CounterAlignment="Stretch"
+								  utu:AutoLayout.PrimaryAlignment="Stretch">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<utu:FlexPanel Wrap="Wrap"
+											   JustifyContent="Center"
+											   ColumnGap="16"
+											   RowGap="8" />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
 							<DataTemplate>
 								<utu:AutoLayout Spacing="4"
 												PrimaryAxisAlignment="Center"
@@ -65,14 +73,20 @@
 											   Foreground="{ThemeResource OnSurfaceBrush}" />
 								</utu:AutoLayout>
 							</DataTemplate>
-						</muxc:ItemsRepeater.ItemTemplate>
-					</muxc:ItemsRepeater>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
 				</utu:AutoLayout>
-				<TextBlock Foreground="{ThemeResource OnSurfaceBrush}"
-						   Style="{StaticResource TitleMedium}"
-						   Text="{Binding Description}"
-						   TextAlignment="Center"
-						   TextWrapping="Wrap" />
+				<!-- RichTextBlock (Uno 7 on Skia): the step's ingredients are emphasized where the text mentions them. -->
+				<RichTextBlock ctrl:HighlightedText.Text="{Binding Description}"
+							   ctrl:HighlightedText.Terms="{Binding Ingredients}"
+							   ctrl:HighlightedText.HighlightForeground="{ThemeResource PrimaryBrush}"
+							   Foreground="{ThemeResource OnSurfaceBrush}"
+							   FontFamily="{ThemeResource TitleMediumFontFamily}"
+							   FontSize="{ThemeResource TitleMediumFontSize}"
+							   FontWeight="Medium"
+							   IsTextSelectionEnabled="False"
+							   TextAlignment="Center"
+							   TextWrapping="Wrap" />
 			</utu:AutoLayout>
 		</DataTemplate>
 	</Page.Resources>
@@ -154,7 +168,8 @@
 			</utu:AutoLayout>
 		</utu:AutoLayout>
 
-		<utu:AutoLayout utu:AutoLayout.PrimaryAlignment="Stretch"
+		<utu:AutoLayout x:Name="CompletedView"
+						utu:AutoLayout.PrimaryAlignment="Stretch"
 						Background="{ThemeResource SurfaceBrush}"
 						Visibility="{Binding Completed}"
 						Orientation="{utu:Responsive Normal=Vertical,
@@ -173,9 +188,14 @@
 					<StackPanel Padding="{utu:Responsive Normal=0,
 														 Wide=48}"
 								Spacing="24">
-						<BitmapIcon UriSource="{ThemeResource LiveCooking_Success}"
-									Width="72"
-									Height="72" />
+						<!-- Lottie animation (Skottie on Uno targets): a check mark drawn each time the recipe is completed -->
+						<muxc:AnimatedVisualPlayer x:Name="CompletedAnimation"
+												   AutomationProperties.Name="Completed"
+												   AutoPlay="False"
+												   Width="72"
+												   Height="72">
+							<lottie:LottieVisualSource UriSource="ms-appx:///Assets/Animations/completed.json" />
+						</muxc:AnimatedVisualPlayer>
 						<TextBlock FontSize="22"
 								   FontWeight="SemiBold"
 								   Foreground="{ThemeResource OnSurfaceBrush}"

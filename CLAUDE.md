@@ -6,12 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Uno Chefs is a cross-platform recipe app that serves as Uno Platform's flagship real-world sample. Nearly every feature exists to demonstrate an Uno capability, and most are documented as a "recipe" under `doc/` that gets published into the Uno Platform docs site — changing a feature usually means updating its recipe too.
 
-Four projects in `Chefs.sln`:
+Five projects in `Chefs.sln`:
 
 - `Chefs/` — the Uno single-project app (Android, iOS, Windows/WinAppSDK, Desktop, WebAssembly)
 - `Chefs.Api/` — ASP.NET Core Web API backing the app, serving the shared `AppData/*.json`
 - `Chefs.AppHost/` — Aspire orchestration for local dev (API + client heads)
-- `Chefs.UITests/` — NUnit + Uno.UITest UI automation (there are no unit tests)
+- `Chefs.UITests/` — NUnit + Uno.UITest UI automation
+- `Chefs.Tests/` — NUnit unit tests for the business records and MVUX models, against the app's platform-neutral `net10.0` target
 
 No CI job builds `Chefs.sln`; every pipeline targets `Chefs/Chefs.csproj` directly.
 
@@ -23,14 +24,14 @@ Packages use Central Package Management (`Directory.Packages.props`), but most d
 
 ### Always constrain the target framework
 
-`Chefs.csproj` cross-targets five TFMs. Passing `-f`/`-p:TargetFramework` alone still *restores* all of them, forcing every workload to be installed. Pass `TargetFrameworkOverride` as a global property instead:
+`Chefs.csproj` cross-targets five platform TFMs, plus a platform-neutral `net10.0` that only `Chefs.Tests` uses. Passing `-f`/`-p:TargetFramework` alone still *restores* all of them, forcing every workload to be installed. Pass `TargetFrameworkOverride` as a global property instead:
 
 ```bash
 dotnet build Chefs/Chefs.csproj -p:TargetFrameworkOverride=net10.0-desktop
 dotnet run --project Chefs -f net10.0-desktop
 ```
 
-Valid values: `net10.0-desktop`, `net10.0-browserwasm`, `net10.0-windows10.0.19041`, `net10.0-android`, `net10.0-ios`.
+Valid values: `net10.0-desktop`, `net10.0-browserwasm`, `net10.0-windows10.0.19041`, `net10.0-android`, `net10.0-ios`, and `net10.0` (unit tests only).
 
 For IDE work, copy `crosstargeting_override.props.sample` to `crosstargeting_override.props` (imported by `Directory.Build.props`) and uncomment only the platforms you need.
 
@@ -73,6 +74,18 @@ xstyler --recursive --config xaml-styler.json --directory Chefs
 CI runs `xstyler ... --passive` to verify XAML, and commit messages must follow Conventional Commits.
 
 ## Tests
+
+### Unit tests
+
+`Chefs.Tests` references the app's `net10.0` target and tests `Business/` records and `Presentation/` models directly (create the model, update its states, `await` its feeds). Test models rather than the generated view-models, which need a UI dispatcher. Run with the override so no workloads are needed; CI runs it in the *Unit Tests* GitHub Actions job:
+
+```bash
+dotnet test Chefs.Tests/Chefs.Tests.csproj -p:TargetFrameworkOverride=net10.0
+```
+
+The `net10.0` target sets `SkipIcuDataInitializerGenerator`: it ships no native ICU, and Uno's module initializer would otherwise fail to load it as soon as a Chefs type is touched.
+
+### UI tests
 
 `Chefs.UITests` drives the *built* app — a published WASM site served over HTTP and driven by Selenium, or a deployed Android/iOS app. It needs the app built with `-p:IsUiAutomationMappingEnabled=True`, which also defines `USE_UITESTS` and enables the `App.GetCurrentPage()` backdoor the tests assert against. Debug builds set this automatically.
 

@@ -9,27 +9,46 @@
 			 d:DesignHeight="300"
 			 d:DesignWidth="400">
 
-	<utu:ExtendedSplashScreen x:Name="Splash"
-							  HorizontalAlignment="Stretch"
-							  VerticalAlignment="Stretch"
-							  HorizontalContentAlignment="Stretch"
-							  VerticalContentAlignment="Stretch">
-		<utu:ExtendedSplashScreen.LoadingContentTemplate>
-			<DataTemplate>
-				<Grid>
-					<Grid.RowDefinitions>
-						<RowDefinition Height="2*" />
-						<RowDefinition />
-					</Grid.RowDefinitions>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
 
-					<ProgressRing IsActive="True"
+		<!-- Custom title bar (Uno 7 TitleBar). Only shown where the window allows it: see ShellControl.ConfigureTitleBar. -->
+		<TitleBar x:Name="AppTitleBar"
+				  Title="Chefs"
+				  Background="{ThemeResource SurfaceBrush}"
+				  Visibility="Collapsed">
+			<TitleBar.IconSource>
+				<BitmapIconSource UriSource="ms-appx:///Assets/Icons/chefs_mark.png"
+								  ShowAsMonochrome="False" />
+			</TitleBar.IconSource>
+		</TitleBar>
+
+		<utu:ExtendedSplashScreen x:Name="Splash"
 								  Grid.Row="1"
-								  VerticalAlignment="Center"
-								  HorizontalAlignment="Center"
-								  Height="75"
-								  Width="75" />
-				</Grid>
-			</DataTemplate>
-		</utu:ExtendedSplashScreen.LoadingContentTemplate>
-	</utu:ExtendedSplashScreen>
+								  HorizontalAlignment="Stretch"
+								  VerticalAlignment="Stretch"
+								  HorizontalContentAlignment="Stretch"
+								  VerticalContentAlignment="Stretch">
+			<utu:ExtendedSplashScreen.LoadingContentTemplate>
+				<DataTemplate>
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="2*" />
+							<RowDefinition />
+						</Grid.RowDefinitions>
+
+						<ProgressRing IsActive="True"
+									  Grid.Row="1"
+									  VerticalAlignment="Center"
+									  HorizontalAlignment="Center"
+									  Height="75"
+									  Width="75" />
+					</Grid>
+				</DataTemplate>
+			</utu:ExtendedSplashScreen.LoadingContentTemplate>
+		</utu:ExtendedSplashScreen>
+	</Grid>
 </UserControl>
