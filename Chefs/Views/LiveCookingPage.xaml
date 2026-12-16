@@ -174,46 +174,49 @@
 				   utu:AutoLayout.PrimaryAlignment="Stretch" />
 			<utu:AutoLayout PrimaryAxisAlignment="Center"
 							PrimaryAlignment="Stretch">
-				<utu:AutoLayout PrimaryAxisAlignment="Center"
-								CounterAxisAlignment="Center"
-								Margin="{utu:Responsive Normal=32,
-														Wide=40}">
-					<StackPanel Padding="{utu:Responsive Normal=0,
-														 Wide=48}"
-								Spacing="24">
-						<BitmapIcon UriSource="{ThemeResource LiveCooking_Success}"
-									Width="72"
-									Height="72" />
-						<TextBlock FontSize="22"
-								   FontWeight="SemiBold"
-								   Foreground="{ThemeResource OnSurfaceBrush}"
-								   Style="{StaticResource TitleLarge}"
-								   Text="Hurray!"
-								   TextAlignment="Center"
-								   HorizontalAlignment="Center" />
-						<TextBlock Foreground="{ThemeResource OnSurfaceBrush}"
-								   Style="{StaticResource TitleMedium}"
-								   Text="All steps are completed. Now it’s time to enjoy your meal!"
-								   TextAlignment="Center"
-								   TextWrapping="Wrap"
-								   HorizontalAlignment="Center" />
-						<utu:AutoLayout Padding="16,32"
-										Background="{ThemeResource BackgroundBrush}"
-										CornerRadius="8"
-										Spacing="16">
-							<TextBlock Foreground="{ThemeResource OnSurfaceBrush}"
-									   Text="Tell us how was your cooking experience!"
+				<ScrollViewer utu:AutoLayout.PrimaryAlignment="Stretch"
+							  VerticalScrollBarVisibility="Auto">
+					<utu:AutoLayout PrimaryAxisAlignment="Center"
+									CounterAxisAlignment="Center"
+									Margin="{utu:Responsive Normal=32,
+															Wide=40}">
+						<StackPanel Padding="{utu:Responsive Normal=0,
+															 Wide=48}"
+									Spacing="24">
+							<BitmapIcon UriSource="{ThemeResource LiveCooking_Success}"
+										Width="72"
+										Height="72" />
+							<TextBlock FontSize="22"
+									   FontWeight="SemiBold"
+									   Foreground="{ThemeResource OnSurfaceBrush}"
+									   Style="{StaticResource TitleLarge}"
+									   Text="Hurray!"
 									   TextAlignment="Center"
-									   TextWrapping="Wrap" />
-							<!-- TODO -->
-							<!-- Save rating -->
-							<muxc:RatingControl utu:AutoLayout.CounterAlignment="Center"
-												MaxRating="5"
-												Style="{StaticResource RatingControlStyle}" />
-						</utu:AutoLayout>
-					</StackPanel>
-				</utu:AutoLayout>
-				<utu:AutoLayout utu:AutoLayout.PrimaryAlignment="Stretch"
+									   HorizontalAlignment="Center" />
+							<TextBlock Foreground="{ThemeResource OnSurfaceBrush}"
+									   Style="{StaticResource TitleMedium}"
+									   Text="All steps are completed. Now it’s time to enjoy your meal!"
+									   TextAlignment="Center"
+									   TextWrapping="Wrap"
+									   HorizontalAlignment="Center" />
+							<utu:AutoLayout Padding="16,32"
+											Background="{ThemeResource BackgroundBrush}"
+											CornerRadius="8"
+											Spacing="16">
+								<TextBlock Foreground="{ThemeResource OnSurfaceBrush}"
+										   Text="Tell us how was your cooking experience!"
+										   TextAlignment="Center"
+										   TextWrapping="Wrap" />
+								<!-- TODO -->
+								<!-- Save rating -->
+								<muxc:RatingControl utu:AutoLayout.CounterAlignment="Center"
+													MaxRating="5"
+													Style="{StaticResource RatingControlStyle}" />
+							</utu:AutoLayout>
+						</StackPanel>
+					</utu:AutoLayout>
+				</ScrollViewer>
+				<utu:AutoLayout utu:AutoLayout.PrimaryAlignment="Auto"
 								CounterAxisAlignment="End"
 								PrimaryAxisAlignment="Stretch"
 								Orientation="Horizontal"
