@@ -31,7 +31,10 @@
 		<Setter Property="FontFamily" Value="{StaticResource FontAwesomeBrandsFontFamily}" />
 	</Style>
 
-	<Style BasedOn="{StaticResource DefaultFontIconStyle}"
-		   TargetType="FontIcon" />
+	<!--
+		No implicit FontIcon style here: it would also restyle the FontIcons inside control templates,
+		such as the window caption buttons and WinUI glyphs, which expect the symbol font.
+		Pick one of the keyed styles above instead.
+	-->
 
 </ResourceDictionary>

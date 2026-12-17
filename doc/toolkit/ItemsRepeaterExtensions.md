@@ -14,20 +14,22 @@ While the [`ItemsRepeater` control](https://learn.microsoft.com/en-us/windows/ap
 
 The `ItemsRepeater` extensions library provides attached properties that enable common selection policies on the `ItemsRepeater` control. This allows you to easily implement single, multiple, and single-or-none selection modes on the `ItemsRepeater` control.
 
+In Chefs, the Create/Update Cookbook page lets the user pick several recipes from a virtualized, incrementally loaded grid, so it keeps an `ItemsRepeater` and adds multiple selection to it:
+
 ```xml
-<muxc:ItemsRepeater ItemsSource="{Binding Times}"
-                    utu:ItemsRepeaterExtensions.SelectedItem="{Binding Filter.Time, Mode=TwoWay}"
-                    utu:ItemsRepeaterExtensions.SelectionMode="SingleOrNone">
+<muxc:ItemsRepeater ItemTemplate="{StaticResource CookbookRecipeTemplate}"
+                    ItemsSource="{Binding Data}"
+                    utu:ItemsRepeaterExtensions.SelectionMode="Multiple"
+                    utu:ItemsRepeaterExtensions.SupportsIncrementalLoading="True"
+                    Layout="{StaticResource ResponsiveGridLayout}" />
 ```
 
-![ItemsRepeaterExtensions Single Selection ExampleItemsRepeaterExtensions Single Selection Example](../assets/itemsrepeater-extensions-single.gif)
+> [!TIP]
+> For a short list of options, such as the search filters, a `ChipGroup` already has selection built in. See [Wrapping Chips with FlexPanel](xref:Uno.Recipes.FlexPanel).
 
 ## Source Code
 
-- [Filters Page (FilterGroups ItemsRepeater)](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Views/FiltersPage.xaml#L52)
-- [Filters Page (Times ItemsRepeater)](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Views/FiltersPage.xaml#L71)
-- [Filters Page (Difficulties ItemsRepeater)](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Views/FiltersPage.xaml#L99)
-- [Filters Page (Serves ItemsRepeater)](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Views/FiltersPage.xaml#L118)
+- [Create/Update Cookbook Page (recipes ItemsRepeater)](https://github.com/unoplatform/uno.chefs/blob/1725e376dd492daf70071cc31c38496bc2f3d5d1/Chefs/Views/CreateUpdateCookbookPage.xaml#L111-L116)
 
 ## Documentation
 

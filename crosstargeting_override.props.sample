@@ -7,6 +7,8 @@
 		<!-- <TargetFrameworkOverride Condition="''!='hint: Desktop'">$(TargetFrameworkOverride);net10.0-desktop</TargetFrameworkOverride> -->
 		<!-- <TargetFrameworkOverride Condition="''!='hint: iOS'">$(TargetFrameworkOverride);net10.0-ios</TargetFrameworkOverride> -->
 		<!-- <TargetFrameworkOverride Condition="''!='hint: Android'">$(TargetFrameworkOverride);net10.0-android</TargetFrameworkOverride> -->
-		<!-- <TargetFrameworkOverride Condition="''!='hint: macOS Catalyst'">$(TargetFrameworkOverride);net10.0-maccatalyst</TargetFrameworkOverride> -->
+
+		<!-- Keep this line: Chefs.Tests, part of Chefs.sln, builds against the platform-neutral target -->
+		<TargetFrameworkOverride Condition="''!='hint: Unit tests'">$(TargetFrameworkOverride);net10.0</TargetFrameworkOverride>
 	</PropertyGroup>
 </Project>

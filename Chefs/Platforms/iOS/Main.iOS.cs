@@ -12,6 +12,8 @@ public class EntryPoint
 		var host = UnoPlatformHostBuilder.Create()
 			.App(() => new App())
 			.UseAppleUIKit()
+			// iOS is AOT-compiled, so the host can't discover the Skottie Lottie renderer on its own.
+			.LottieRenderer(Uno.UI.Composition.Skia.SkiaBackend.CreateLottieRenderer())
 			.Build();
 
 		host.Run();

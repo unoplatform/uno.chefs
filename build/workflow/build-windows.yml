@@ -31,7 +31,8 @@ jobs:
   - task: CopyFiles@2
     displayName: Copy WinAppSDK output
     inputs:
-      SourceFolder: Chefs/bin/Release/net10.0-windows10.0.19041/AppPackages
+      # Uno.Sdk 7 leaves AppxPackageDir at the WinAppSDK default, next to the project
+      SourceFolder: Chefs/AppPackages
       Contents: '**/*.*'
       TargetFolder: $(build.artifactstagingdirectory)/bin
 

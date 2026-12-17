@@ -29,7 +29,11 @@ And in the project properties file:
 
 ```xml
 <PropertyGroup>
-    <UnoSplashScreenColor>#313033</UnoSplashScreenColor>
+    <UnoSplashScreenBackgroundColor Condition="'$(IsBrowserWasm)'=='true'">#F5F8FD</UnoSplashScreenBackgroundColor>
+    <UnoSplashScreenBackgroundColor Condition="'$(IsBrowserWasm)'!='true'">#313033</UnoSplashScreenBackgroundColor>
+    <UnoSplashScreenDarkBackgroundColor>#313033</UnoSplashScreenDarkBackgroundColor>
+    <UnoSplashScreenAccentColor>#ED3F64</UnoSplashScreenAccentColor>
+    <UnoSplashScreenDarkAccentColor>#FFA3B6</UnoSplashScreenDarkAccentColor>
     <UnoIconForegroundScale>0.5</UnoIconForegroundScale>
     <UnoSplashScreenBaseSize>350,300</UnoSplashScreenBaseSize>
     <UnoIconForegroundFile>Assets/Icons/icon_foreground_canary.svg</UnoIconForegroundFile>
@@ -38,6 +42,16 @@ And in the project properties file:
 ```
 
 For more information on the different `UnoIcon` and `UnoSplashScreen` properties you can refer to the [documentation](xref:Uno.Resizetizer.GettingStarted#unoicon).
+
+### Following the light and dark theme
+
+Since Uno Platform 7, the splash screen can follow the system theme on WebAssembly. `UnoSplashScreenBackgroundColor` is used in the light theme, and `UnoSplashScreenDarkBackgroundColor` replaces it in the dark theme. The Chefs logo reads well on both, so the same image is used; a theme-specific image can be set with `UnoSplashScreenDarkFile`. `UnoSplashScreenAccentColor` and `UnoSplashScreenDarkAccentColor` color the loading progress bar.
+
+> [!IMPORTANT]
+> The other targets don't have a theme-aware splash screen yet: they ignore the `Dark` properties and always use `UnoSplashScreenBackgroundColor`. Chefs therefore sets the light background only on WebAssembly, and keeps its dark `#313033` background everywhere else, so dark-theme users don't see a light flash before the dark app.
+
+> [!NOTE]
+> `UnoSplashScreenColor` was removed in Uno Platform 7.0. Use `UnoSplashScreenBackgroundColor` instead.
 
 #### App Icon
 
@@ -59,7 +73,7 @@ Windows|WASM
 
 ## Source Code
 
-- [`Chefs.csproj`](https://github.com/unoplatform/uno.chefs/blob/139edc9eab65b322e219efb7572583551c40ad32/Chefs/Chefs.csproj#L120-L126)
+- [`Chefs.csproj`](https://github.com/unoplatform/uno.chefs/blob/99d4d0ad32f83805e0ca86cac33f42fecd993d9d/Chefs/Chefs.csproj)
 
 ## Documentation
 

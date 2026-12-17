@@ -60,6 +60,9 @@ then
 	brew install pipx
 	# # https://github.com/microsoft/appcenter/issues/2605#issuecomment-1854414963
 	brew tap facebook/fb
+	# Newer Homebrew refuses formulae from third-party taps until they are trusted.
+	# Older Homebrew has no `brew trust`, so don't fail on it.
+	brew trust facebook/fb || true
 	brew install idb-companion
 	pipx install fb-idb
 else
