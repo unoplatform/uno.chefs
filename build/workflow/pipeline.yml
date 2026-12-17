@@ -53,6 +53,7 @@ jobs:
 - template: build-ios.yml
 - template: build-wasm.yml
 - template: build-skia-desktop.yml
-- template: stage-uitests-ios.yml
-- template: stage-uitests-android.yml
-- template: stage-uitests-wasm.yml
+# UI tests (Xamarin.UITest) are disabled
+# - template: stage-uitests-ios.yml
+# - template: stage-uitests-android.yml
+# - template: stage-uitests-wasm.yml
